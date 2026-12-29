@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proxilait, la filière laitière du Sahel connectée</title>
+<meta name="description" content="Proxilait numérise la filière laitière au Niger et au Sahel : une application, un tableau de bord et un portail pour chaque organisation.">
+<meta name="theme-color" content="#061f16">
+<link rel="icon" href="assets/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/accueil.css">
+<link rel="stylesheet" href="css/pages.css">
+<link rel="stylesheet" href="css/reseau.css">
+<link rel="stylesheet" href="css/tableau.css">
+</head>
+<body>
+<a class="evitement" href="#contenu">Aller au contenu</a>
+
+<header class="entete" id="entete">
+  <div class="wrap entete__barre">
+    <a class="marque" href="#/"><img src="assets/img/logo.png" alt="" width="40" height="40">Proxilait</a>
+    <nav class="nav" id="nav" aria-label="Navigation principale">
+      <a data-nav="/entreprise" href="#/entreprise">L’entreprise</a>
+      <div class="nav__groupe">
+        <a data-nav="/solutions" href="#/solutions">Solutions</a>
+        <button class="nav__plus" data-action="groupe" aria-expanded="false" aria-label="Ouvrir le menu Solutions"></button>
+        <div class="sousmenu">
+          <div class="sousmenu__liste">
+            <a href="#/solutions/application" data-icone="mobile" data-couleur="#00795c"><b>L’application</b><span>Sur Android et sur iPhone</span></a>
+            <a href="#/solutions/tableau-de-bord" data-icone="chart" data-couleur="#bf5a2f"><b>Le tableau de bord</b><span>Pour les professionnels de la filière</span></a>
+            <a href="#/reseau" data-icone="globe" data-couleur="#3f78c4"><b>Les portails</b><span>Une adresse pour chaque organisation</span></a>
+            <a class="sousmenu__tout" href="#/solutions">Toutes les solutions</a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__groupe">
+        <a data-nav="/reseau" href="#/reseau">Le réseau</a>
+        <button class="nav__plus" data-action="groupe" aria-expanded="false" aria-label="Ouvrir le menu Le réseau"></button>
+        <div class="sousmenu">
+          <div class="sousmenu__liste">
+            <a href="#/reseau/producteur" data-type="producteur"><b>Producteurs</b><span>Éleveurs et coopératives</span></a>
+            <a href="#/reseau/collecteur" data-type="collecteur"><b>Collecteurs</b><span>Centres de collecte</span></a>
+            <a href="#/reseau/transformateur" data-type="transformateur"><b>Transformateurs</b><span>Laiteries et fromageries</span></a>
+            <a href="#/reseau/distributeur" data-type="distributeur"><b>Distributeurs</b><span>Boutiques et relais</span></a>
+            <a href="#/reseau/livraison" data-type="livraison"><b>Livraison</b><span>Agences de livraison</span></a>
+            <a class="sousmenu__tout" href="#/reseau">Tout le réseau</a>
+          </div>
+        </div>
+      </div>
+      <a data-nav="/impact" href="#/impact">Impact</a>
+      <a data-nav="/actualites" href="#/actualites">Actualités</a>
+      <a data-nav="/contact" href="#/contact">Contact</a>
+      <a class="btn btn--plein nav__espace" href="#/espace">Espace partenaires</a>
+    </nav>
+    <button class="burger" id="burger" data-action="menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span><em>Menu</em></button>
+  </div>
+</header>
+<div id="entete-portail"></div>
+
+<main id="contenu" tabindex="-1"></main>
+
+<footer class="pied" id="pied">
+  <div class="wrap">
+    <div class="pied__grille">
+      <div class="pied__marque">
+        <a class="marque" href="#/"><img src="assets/img/logo.png" alt="" width="48" height="48">Proxilait</a>
+        <p>La filière laitière du Sahel, connectée. Une entreprise nigérienne née à la laiterie A’mansi.</p>
+        <p class="pied__magasins">Application sur
+          <a href="https://apps.apple.com/ne/app/proxilait/id6818253221" target="_blank" rel="noopener">iPhone</a> et
+          <a href="https://play.google.com/store/apps/details?id=ne.proxilait.android" target="_blank" rel="noopener">Android</a></p>
+      </div>
+      <div><h2>L’entreprise</h2><a href="#/entreprise">Notre histoire</a><a href="#/impact">Notre impact</a><a href="#/actualites">Actualités</a><a href="#/rejoindre">Nous rejoindre</a><a href="#/contact">Contact</a></div>
+      <div><h2>Solutions</h2><a href="#/solutions/application">L’application</a><a href="#/solutions/tableau-de-bord">Le tableau de bord</a><a href="#/reseau">Les portails</a><a href="#/espace">Espace partenaires</a></div>
+      <div><h2>Le réseau</h2><a href="#/reseau/producteur">Producteurs</a><a href="#/reseau/collecteur">Collecteurs</a><a href="#/reseau/transformateur">Transformateurs</a><a href="#/reseau/distributeur">Distributeurs</a><a href="#/reseau/livraison">Livraison</a></div>
+    </div>
+    <div class="pied__bas"><p>© 2026 Proxilait. Prototype soumis à la validation des partenaires.</p><p>Mentions légales et politique de confidentialité <span class="note note--a-completer" data-statut="a-completer">À compléter</span></p></div>
+  </div>
+</footer>
+
+<button class="relecture" id="relecture" data-action="relecture" aria-pressed="false" hidden>
+  <span class="relecture__rond" aria-hidden="true"></span><span><span class="relecture__mot">Relecture : </span><b>0</b><span class="relecture__mot"> à valider</span></span>
+</button>
+<div class="relecture-legende" id="legende" hidden>
+  <p><span class="note note--exemple">Démonstration</span> donnée fictive, à remplacer</p>
+  <p><span class="note note--a-completer">À compléter</span> information manquante</p>
+  <p><span class="note note--a-confirmer" style="display:inline-block">À confirmer</span> source à vérifier</p>
+</div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div class="bulle" id="bulle" role="tooltip" hidden></div>
+<noscript><p style="padding:2rem;text-align:center">Ce prototype a besoin de JavaScript pour fonctionner.</p></noscript>
+
+<script src="js/data.js"></script>
+<script src="js/art.js"></script>
+<script src="js/core.js"></script>
+<script src="js/graphiques.js"></script>
+<script src="js/accueil.js"></script>
+<script src="js/reseau.js"></script>
+<script src="js/portail.js"></script>
+<script src="js/tableau.js"></script>
+<script src="js/pages.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+/* Carte du réseau */
+.carte-reseau { position: relative; }
+.carte-reseau svg { display: block; width: 100%; height: auto; overflow: hidden; border-radius: var(--r3); box-shadow: var(--ombre); }
+.carte__fond { fill: #07291d; }
+.carte__pays { fill: #0f4633; stroke: #6f9b84; stroke-width: 1.5; stroke-dasharray: 5 6; }
+.carte__fleuve { fill: none; stroke: #4f9fb4; stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; opacity: .85; }
+.carte__courant { fill: none; stroke: #d6f1f5; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 1 16; animation: courant 6s linear infinite; }
+@keyframes courant { to { stroke-dashoffset: -170; } }
+.carte__voisin { fill: #7fa592; font-size: 14px; font-weight: 500; }
+.carte__ville circle { fill: #cfe3d8; }
+.carte__ville text { fill: #e6f1ea; font-size: 16px; font-weight: 650; text-anchor: end; }
+.carte__ville .carte__aire { fill: rgba(245, 247, 242, .07); stroke: rgba(245, 247, 242, .2); stroke-dasharray: 3 5; }
+.carte__ville .carte__niamey { text-anchor: middle; font-size: 19px; font-weight: 750; font-stretch: 112%; }
+.lien__trait { fill: none; stroke: rgba(240, 179, 60, .55); stroke-width: 2; stroke-dasharray: 5 7; transition: stroke .25s, stroke-width .25s, opacity .25s; }
+.lien__point { fill: var(--soleil); }
+.lien.attenue, .noeud.attenue { opacity: .22; }
+.noeud { cursor: pointer; transition: opacity .25s; }
+.noeud__fond { stroke: #fff; stroke-width: 2.5; transition: transform .2s; }
+.noeud__anneau { fill: none; stroke-width: 2; opacity: 0; }
+.noeud--demo .noeud__fond { stroke-dasharray: 4 3; }
+.noeud__icone { color: #fff; pointer-events: none; }
+.noeud__nom { fill: #fff; font-size: 14px; font-weight: 650; text-anchor: middle; paint-order: stroke; stroke: #07291d; stroke-width: 5px; stroke-linejoin: round; pointer-events: none; }
+.noeud--ville .noeud__nom { opacity: 0; transition: opacity .2s; }
+.noeud:hover .noeud__fond, .noeud:focus-visible .noeud__fond, .noeud.choisi .noeud__fond { transform: scale(1.14); }
+.noeud:hover .noeud__anneau, .noeud:focus-visible .noeud__anneau, .noeud.choisi .noeud__anneau { opacity: 1; }
+.noeud--ville:hover .noeud__nom, .noeud--ville:focus-visible .noeud__nom, .noeud--ville.choisi .noeud__nom { opacity: 1; }
+.noeud:focus { outline: none; }
+.survol .noeud:not(.allume) { opacity: .25; }
+.survol .lien:not(.allume) { opacity: .15; }
+.survol .lien.allume .lien__trait { stroke: var(--soleil); stroke-width: 3.5; }
+.carte__legende { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 14px 4px 0; list-style: none; font-size: .86rem; color: var(--gris); }
+.carte__legende li { display: flex; align-items: center; gap: 7px; }
+.carte__legende i { width: 11px; height: 11px; border-radius: 50%; background: var(--c); }
+.carte__legende-demo i { background: transparent; border: 1.5px dashed var(--encre); }
+
+/* Adresses de sous-domaine et monogrammes */
+.mono { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 11px; background: var(--c, var(--proxi)); color: #fff; font-weight: 750; font-stretch: 112%; font-size: .88rem; }
+.adresses { flex-direction: column; align-items: stretch; justify-content: center; gap: 10px; }
+.adresse { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 11px 16px; border-radius: 14px; background: #fff; box-shadow: var(--ombre-douce); text-decoration: none; transition: transform .2s; }
+.adresse:hover { transform: translateX(6px); }
+.adresse__texte { display: flex; align-items: center; gap: 6px; min-width: 0; overflow: hidden; white-space: nowrap; color: var(--gris); }
+.adresse__texte .ico { width: 15px; height: 15px; color: var(--vif); }
+.adresse__texte b { margin-right: -6px; color: var(--encre); font-weight: 650; }
+.adresse__nom { font-size: .84rem; color: var(--gris); text-align: right; }
+@media (max-width: 620px) { .adresse__nom { display: none; } }
+
+/* Annuaire */
+.filtres { display: flex; gap: 8px; margin-bottom: 24px; padding-block: 4px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+.filtres::-webkit-scrollbar { display: none; }
+/* la rangée va jusqu'au bord de l'écran : la pastille coupée montre qu'on peut faire défiler */
+.wrap > .filtres { margin-inline: calc(var(--bord) * -1); padding-inline: var(--bord); scroll-padding-inline: var(--bord); }
+.filtres a { flex: none; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border: 1.5px solid var(--ligne); border-radius: 999px; background: #fff; font-size: .93rem; font-weight: 550; text-decoration: none; }
+.filtres a:hover { border-color: var(--encre); }
+.filtres a[aria-current] { background: var(--nuit); border-color: var(--nuit); color: #fff; }
+.filtres i { width: 9px; height: 9px; border-radius: 50%; background: var(--c); }
+.filtres span { font-size: .8rem; opacity: .65; font-variant-numeric: tabular-nums; }
+.reseau { padding-bottom: clamp(72px, 9vw, 120px); }
+.reseau__grille { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 40px); align-items: start; }
+.reseau__carte { position: sticky; top: 96px; }
+.annuaire { list-style: none; border-top: 1px solid var(--ligne); }
+.annuaire__ligne { display: flex; align-items: center; gap: 14px; padding: 13px 8px; border-bottom: 1px solid var(--ligne); text-decoration: none; transition: background-color .2s; }
+.annuaire__ligne:hover { background: #fff; }
+.annuaire__texte { flex: 1; min-width: 0; }
+.annuaire__texte b { display: block; font-weight: 650; line-height: 1.3; }
+.annuaire__texte small { display: block; color: var(--gris); font-size: .86rem; }
+.annuaire__fleche { color: var(--gris); transition: transform .2s; }
+.annuaire__ligne:hover .annuaire__fleche { transform: translateX(4px); color: var(--encre); }
+.reseau__encart { margin: 16px 0 0; padding: 14px 16px; border-radius: var(--r2); background: #efe6f5; color: #4d2d66; font-size: .93rem; }
+.rejoindre-ligne { display: flex; align-items: center; gap: 14px; margin-top: 16px; padding: 14px 16px; border: 1.5px dashed #9bb0a5; border-radius: var(--r2); text-decoration: none; }
+.rejoindre-ligne:hover { border-color: var(--proxi); background: #fff; }
+.rejoindre-ligne > .ico { width: 24px; height: 24px; color: var(--proxi); }
+.rejoindre-ligne b { display: block; }
+.rejoindre-ligne small { display: block; color: var(--gris); }
+.sousdomaines__grille { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); align-items: center; }
+.sousdomaines__liste { display: grid; gap: 10px; list-style: none; }
+@media (max-width: 960px) {
+  .reseau__grille, .sousdomaines__grille { grid-template-columns: 1fr; }
+  .reseau__carte { position: static; }
+}
+
+/* ---------- Portails (futurs sous-domaines) ---------- */
+.portail-ouvert #entete, .portail-ouvert .pied { display: none; }
+.portail-barre { position: fixed; inset: 0 0 auto; z-index: 51; background: #e6ebe6; border-bottom: 1px solid var(--ligne); font-size: .86rem; }
+.portail-barre .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 40px; }
+.portail-barre p { display: flex; align-items: center; gap: 8px; min-width: 0; margin: 0; padding: 2px 14px 2px 10px; border-radius: 999px; background: #fff; white-space: nowrap; }
+.portail-barre .ico { width: 14px; height: 14px; color: var(--vif); }
+.portail-barre p span { color: var(--gris); }
+.portail-barre p b { color: var(--encre); font-weight: 650; }
+.portail-barre em { margin-left: 4px; font-size: .76rem; font-style: normal; color: #86431a; }
+.portail-barre a { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; font-weight: 600; text-decoration: none; }
+.portail-barre a:hover { text-decoration: underline; }
+.portail-entete { position: fixed; top: 40px; left: 0; right: 0; z-index: 50; background: rgba(255, 255, 255, .96); border-bottom: 1px solid var(--ligne); backdrop-filter: blur(12px); }
+.portail-entete .wrap { display: flex; align-items: center; gap: 24px; height: 72px; }
+.portail-marque { display: flex; align-items: center; gap: 12px; text-decoration: none; min-width: 0; }
+.portail-marque b { display: block; font-stretch: 110%; font-weight: 700; font-size: 1.1rem; line-height: 1.2; white-space: nowrap; }
+.portail-marque small { display: block; font-size: .78rem; color: var(--gris); }
+.portail-onglets { display: flex; gap: 4px; margin-left: auto; overflow-x: auto; }
+.portail-onglets a { position: relative; padding: 10px 14px; border-radius: var(--r1); font-weight: 550; white-space: nowrap; text-decoration: none; }
+.portail-onglets a:hover { background: var(--brume); }
+.portail-onglets a[aria-current]::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 2px; height: 3px; border-radius: 3px; background: var(--c); }
+.portail-acces { min-height: 42px; background: var(--c); color: #fff; font-size: .92rem; }
+.portail-acces:hover { filter: brightness(1.12); }
+.portail-ouvert main { padding-top: 112px; }
+.portail-espace { height: clamp(24px, 4vw, 48px); }
+.portail-bandeau { position: relative; overflow: hidden; background: linear-gradient(135deg, color-mix(in srgb, var(--c) 92%, #000) 0%, var(--c) 60%, color-mix(in srgb, var(--c) 82%, #fff) 100%); color: #fff; }
+.portail-bandeau__grille { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 64px); align-items: center; padding-block: clamp(40px, 5vw, 72px); }
+.portail-bandeau h1 { margin-bottom: .35em; font-size: clamp(2.4rem, 5vw, 4.2rem); }
+.portail-bandeau__etat { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+.portail-bandeau__etat .note { font-size: .82rem; padding: .3rem .7rem; background: rgba(255, 255, 255, .92); color: #43215c; }
+.portail-bandeau__slogan { font-size: clamp(1.15rem, 1.8vw, 1.45rem); font-stretch: 108%; }
+.portail-bandeau__lieu { display: flex; align-items: center; gap: 8px; margin: 0; opacity: .9; }
+.statut { display: inline-flex; align-items: center; gap: 7px; padding: .3rem .7rem; border-radius: 6px; background: rgba(255, 255, 255, .16); font-size: .82rem; font-weight: 600; }
+.statut::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #ffcf7a; }
+.statut--ouvert::before { background: #7ee2a8; }
+.statut--partenaire::before { display: none; }
+.statut .ico { width: 15px; height: 15px; }
+.portail-visuel { position: relative; aspect-ratio: 4 / 3; max-width: 520px; width: 100%; margin-left: auto; overflow: hidden; border: 6px solid rgba(255, 255, 255, .9); border-radius: var(--r3); background: #fff; box-shadow: var(--ombre); }
+.portail-visuel > svg { display: block; width: 100%; height: 100%; }
+.etagere { display: flex; align-items: flex-end; justify-content: center; gap: clamp(4px, 1vw, 14px); height: 340px; padding: 0 12px 26px; border-bottom: 14px solid rgba(255, 255, 255, .28); border-radius: 4px; background: radial-gradient(ellipse 60% 55% at 50% 80%, rgba(255, 255, 255, .28), transparent 70%); }
+.etagere img { max-width: none; filter: drop-shadow(0 18px 14px rgba(0, 0, 0, .32)); }
+.etagere__p--lait-frais { height: 88%; }
+.etagere__p--yaourt { height: 80%; }
+.etagere__p--manshanou { height: 74%; }
+.etagere__p--kindirmou { height: 36%; }
+.etagere__p--frais-sucre { height: 32%; }
+.etagere__p--yaourt-sucre { height: 70%; }
+.portail-corps { padding-block: clamp(48px, 6vw, 88px) 0; }
+.portail-presentation { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 36px; }
+.portail-presentation > div:first-child { flex: 1 1 420px; }
+.portail-presentation h2 { margin-bottom: .4em; }
+.portail-presentation p { max-width: 62ch; }
+.role-chaine { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; font-size: .84rem; }
+.role-chaine li { display: flex; align-items: center; gap: 6px; padding: 7px 11px; border-radius: 999px; background: var(--brume); color: var(--gris); }
+.role-chaine li.est-ici { background: var(--c); color: #fff; font-weight: 650; }
+.role-chaine .ico { width: 15px; height: 15px; }
+.portail-reperes .note { margin-bottom: 10px; }
+.reperes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0 0 8px; border-block: 1px solid var(--ligne); }
+.reperes > div { padding: 20px 20px 20px 0; }
+.reperes > div + div { padding-left: 20px; border-left: 1px solid var(--ligne); }
+.reperes dt { font-size: .86rem; color: var(--gris); }
+.reperes dd { margin: 4px 0 0; font-size: clamp(1.5rem, 2.6vw, 2.2rem); font-stretch: 116%; font-weight: 700; line-height: 1.15; }
+.reperes small { color: var(--gris); }
+.portail-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 4vw, 56px); align-items: start; margin-top: clamp(40px, 5vw, 64px); }
+.voisins ul { list-style: none; border-top: 1px solid var(--ligne); }
+.voisins a { display: flex; align-items: center; gap: 14px; padding: 12px 4px; border-bottom: 1px solid var(--ligne); text-decoration: none; }
+.voisins a > span:nth-child(2) { flex: 1; }
+.voisins b { display: block; }
+.voisins small { display: block; color: var(--gris); }
+.voisins a:hover { background: #fff; }
+.portail-faire ul { list-style: none; }
+.portail-faire li { display: flex; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--ligne); }
+.portail-faire li .ico { color: var(--c); margin-top: 3px; }
+.encart-avenir { max-width: none; margin-top: 28px; padding: 16px 20px; border-radius: var(--r2); background: #efe6f5; color: #4d2d66; }
+.disponible { flex: 0 1 280px; padding: 22px 24px; border-radius: var(--r3); background: #fff; box-shadow: var(--ombre); }
+.disponible p { margin: 0; color: var(--gris); }
+.disponible b { display: block; margin: 2px 0 8px; font-size: 3rem; font-stretch: 120%; line-height: 1.1; }
+.disponible .btn { display: flex; margin-top: 14px; }
+.gamme { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; list-style: none; }
+.gamme li div { display: flex; align-items: flex-end; justify-content: center; height: 220px; padding: 20px; border-radius: var(--r2); background: #fff; }
+.gamme li img { max-height: 100%; width: auto; filter: drop-shadow(0 12px 10px rgba(0, 0, 0, .18)); }
+.gamme li p { margin: 10px 0 0; font-weight: 600; line-height: 1.3; }
+.gamme__note { margin-top: 18px; color: var(--gris); font-size: .92rem; }
+.boutique-app { max-width: 300px; margin: 0 auto; padding: 8px; border-radius: 36px; background: #0d1512; box-shadow: var(--ombre); }
+.boutique-app img { border-radius: 29px; }
+.liste-reglages { list-style: none; }
+.liste-reglages li { padding: 9px 0; border-bottom: 1px solid var(--ligne); }
+.portail-contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
+.coordonnees { list-style: none; margin-bottom: 28px; }
+.coordonnees li { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--ligne); }
+.coordonnees .ico { margin-top: 3px; color: var(--c); }
+.portail-pied { margin-top: clamp(64px, 8vw, 112px); padding: 28px 0 88px; border-top: 3px solid var(--c); background: #fff; font-size: .92rem; }
+.portail-pied .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+.portail-pied p { margin: 0; }
+.portail-pied a { margin-left: 20px; font-weight: 600; }
+@media (max-width: 900px) {
+  .portail-bandeau__grille, .portail-duo, .portail-contact { grid-template-columns: minmax(0, 1fr); }
+  .portail-visuel { margin: 0; }
+  .etagere { height: 260px; }
+  .reperes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .reperes dd { font-size: 1.2rem; overflow-wrap: anywhere; }
+  .reperes > div { padding: 16px; }
+  .reperes > div:nth-child(odd) { border-left: 0; padding-left: 0; }
+  .reperes > div:nth-child(n+3) { border-top: 1px solid var(--ligne); }
+  .gamme { grid-template-columns: 1fr 1fr; }
+  .gamme li div { height: 180px; }
+}
+@media (max-width: 560px) {
+  .etagere { height: 204px; gap: 4px; padding: 0 0 16px; border-bottom-width: 12px; }
+}
+@media (max-width: 760px) {
+  .portail-barre em { display: none; }
+  .portail-barre a { font-size: 0; }
+  .portail-barre a .ico { width: 20px; height: 20px; }
+  .portail-entete .wrap { flex-wrap: wrap; gap: 4px; height: auto; padding-block: 10px 4px; }
+  .portail-onglets { order: 3; width: 100%; margin: 0; }
+  .portail-acces { margin-left: auto; padding: 0 12px; }
+  .portail-acces span { display: none; }
+  .portail-ouvert main { padding-top: 152px; }
+}
+@media (max-width: 640px) {
+  .disponible { flex-basis: 100%; }
+}
